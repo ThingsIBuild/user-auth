@@ -1,0 +1,66 @@
+@baseUrl = http://localhost:3000/api/users
+
+### 1. Register a new user
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "chaudharyg856@gmail.com",
+  "password": "strongpassword123"
+}
+
+###
+
+### 2. Verify Email (Replace token with the one from the console after registration)
+@verificationToken = a52fd4a73d63a2c093fb2e7d1e624afb5c1cf527
+GET {{baseUrl}}/verify-email?token={{verificationToken}}
+
+###
+
+### 3. Login user (Must be verified first)
+# Note: This will set the `jwt` and `refreshToken` cookies automatically in the REST client.
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "chaudharyg856@gmail.com",
+  "password": "strongpassword123"
+}
+
+###
+
+### 4. Get User Profile (Protected - uses jwt cookie from login)
+GET {{baseUrl}}/profile
+
+###
+
+### 5. Refresh Access Token (Uses refreshToken cookie)
+POST {{baseUrl}}/refresh
+
+###
+
+### 6. Logout User (Clears cookies and invalidates session in DB)
+POST {{baseUrl}}/logout
+
+###
+
+### 7. Forgot Password
+# Generates a reset token and logs the reset URL to the console.
+POST {{baseUrl}}/forgot-password
+Content-Type: application/json
+
+{
+  "email": "jane@example.com"
+}
+
+###
+
+### 8. Reset Password (Replace token with the one from the console after forgot-password)
+@resetToken = YOUR_RESET_TOKEN_HERE
+POST {{baseUrl}}/reset-password?token={{resetToken}}
+Content-Type: application/json
+
+{
+  "password": "newstrongpassword123!"
+}
